@@ -31,7 +31,7 @@ const Header: React.FC = () => {
           <Link to="/schedule" className={getNavLinkClass('/schedule')}>
             Расписание
           </Link>
-          <Link to="/info" className={getNavLinkClass('/info')}>
+          <Link to="/system" className={getNavLinkClass('/system')}>
             Справочная информация
           </Link>
 

@@ -792,6 +792,15 @@ const AdminPage: React.FC = () => {
     });
   };
 
+  const getSeatColor = (type: CabinCellType): string => {
+  switch (type) {
+    case 'economy': return '#dbeafe';
+    case 'business': return '#606ace';
+    case 'first': return '#26354f';
+    default: return '#e5e7eb';
+  }
+};
+
   if (!isAuthenticated) {
     return (
       <section className="admin-login-page">
@@ -1507,6 +1516,22 @@ const AdminPage: React.FC = () => {
                 editable
                 onCellChange={updateDraftCabinCell}
               />
+
+              {/* Легенда */}
+              <div className="admin-legend">
+                {cabinTools.map((tool) => (
+                  <div key={tool.type} className="admin-legend-item">
+                    <span
+                      className="admin-legend-swatch"
+                      style={{
+                        backgroundColor: getSeatColor(tool.type),
+                        borderStyle: tool.type === 'empty' ? 'dashed' : 'solid',
+                      }}
+                    />
+                    <span>{tool.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="admin-actions">
