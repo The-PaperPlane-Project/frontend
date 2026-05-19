@@ -1,0 +1,524 @@
+.schedule {
+  background-color: var(--color-bg);
+  padding: 48px 0;
+}
+
+.schedule-full {
+  padding-top: 42px;
+}
+
+.schedule-compact {
+  padding-bottom: 30px;
+  padding-top: 36px;
+}
+
+.schedule-header {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.schedule-header .section-title {
+  margin-bottom: 10px;
+}
+
+.schedule-subtitle {
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 660px;
+}
+
+.schedule-link-btn {
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.schedule-link-btn:hover {
+  opacity: 0.75;
+}
+
+.schedule-link-btn::after {
+  content: " →";
+}
+
+.schedule-filters {
+  align-items: end;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(188px, auto) minmax(160px, 0.7fr) minmax(220px, 1fr) minmax(132px, auto);
+  margin-bottom: 16px;
+  padding: 18px;
+}
+
+.schedule-filter-type {
+  background: #f3f4f8;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(86px, 1fr));
+  overflow: hidden;
+}
+
+.schedule-filter-type button {
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 13px 16px;
+}
+
+.schedule-filter-type button.active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.schedule-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.schedule-filter-field span {
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.schedule-filter-field input,
+.schedule-filter-field select {
+  background: #fff;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  color: var(--color-text-strong);
+  font-size: 15px;
+  height: 46px;
+  outline: none;
+  padding: 0 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.schedule-filter-field input:focus,
+.schedule-filter-field select:focus {
+  border-color: #606ace;
+  box-shadow: 0 0 0 3px rgba(96, 106, 206, 0.1);
+}
+
+.schedule-reset-btn {
+  height: 46px;
+}
+
+.schedule-day-pager {
+  align-items: center;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(160px, 1fr) auto minmax(160px, 1fr);
+  margin: 22px 0;
+}
+
+.schedule-day-pager button {
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 16px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.schedule-day-pager button:hover {
+  background: #f8f8ff;
+  border-color: var(--color-primary);
+}
+
+.schedule-day-current {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 260px;
+  padding: 14px 24px;
+  text-align: center;
+}
+
+.schedule-day-current span,
+.schedule-day-current small {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.schedule-day-current strong {
+  color: var(--color-text-strong);
+  font-size: 20px;
+}
+
+.schedule-success {
+  margin-bottom: 18px;
+}
+
+.schedule-flight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-flight-card {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 290px) minmax(116px, auto);
+  padding: 18px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.schedule-flight-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.schedule-flight-card-compact {
+  align-items: center;
+  gap: 12px;
+  /* grid-template-columns: minmax(0, 1fr) minmax(178px, 240px) minmax(106px, auto); */
+  padding: 13px 14px;
+  min-height: 125px;
+}
+
+.schedule-flight-card-compact .schedule-flight-main {
+  gap: 10px;
+  grid-template-columns: 68px minmax(150px, 1fr) 68px;
+}
+
+.schedule-flight-card-compact .schedule-flight-time strong {
+  font-size: 21px;
+}
+
+.schedule-flight-card-compact .schedule-flight-time span {
+  display: none;
+}
+
+.schedule-flight-card-compact .schedule-flight-route b {
+  font-size: 15px;
+}
+
+.schedule-flight-card-compact .schedule-flight-meta {
+  align-content: center;
+  gap: 6px;
+}
+
+.schedule-flight-card-compact .schedule-flight-meta > span {
+  min-height: 30px;
+  padding: 6px 9px;
+}
+
+.schedule-flight-card-compact .price-badge {
+  display: none;
+}
+
+.schedule-flight-main {
+  align-items: center;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 88px minmax(260px, 1fr) 88px;
+  min-width: 0;
+  max-width: 500px;
+}
+
+.schedule-flight-time {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.schedule-flight-time.arrival {
+  text-align: right;
+}
+
+.schedule-flight-time strong {
+  color: var(--color-text-strong);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.schedule-flight-time span {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.schedule-flight-route {
+  align-items: center;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(94px, 1fr) auto minmax(94px, 1fr);
+  min-width: 0;
+}
+
+.schedule-route-point {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.schedule-flight-route b {
+  color: var(--color-text-strong);
+  font-size: 16px;
+}
+
+.schedule-flight-route span {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.schedule-route-point:last-child {
+  text-align: right;
+}
+
+.schedule-route-separator {
+  align-items: center;
+  display: inline-flex;
+  font-size: 24px !important;
+  font-weight: 800;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
+}
+
+.schedule-flight-meta {
+  align-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.schedule-flight-meta > span {
+  align-items: flex-start;
+  background: #f9fafb;
+  border: 1px solid #edf0f5;
+  border-radius: var(--radius);
+  color: #4b5563;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  gap: 2px;
+  line-height: 1.2;
+  min-height: 42px;
+  min-width: 86px;
+  overflow-wrap: anywhere;
+  padding: 7px 10px;
+}
+
+.schedule-flight-meta > span small {
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.flight-number {
+  color: var(--color-primary) !important;
+  font-weight: 800;
+}
+
+.price-badge {
+  color: #065f46 !important;
+  font-weight: 800;
+}
+
+.status-badge {
+  border-radius: var(--radius);
+  display: flex;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+}
+
+.status-badge small {
+  color: inherit !important;
+}
+
+.status-registration {
+  background-color: #e3f2fd !important;
+  color: #1976d2 !important;
+}
+
+.status-closed {
+  background-color: #e8eaf6 !important;
+  color: #3f51b5 !important;
+}
+
+.status-delayed {
+  background-color: #ffebee !important;
+  color: #f44336 !important;
+}
+
+.status-arrived {
+  background-color: #e8f5e9 !important;
+  color: #4caf50 !important;
+}
+
+.status-in-flight {
+  background-color: #fff3e0 !important;
+  color: #ff9800 !important;
+}
+
+.status-empty {
+  background-color: #f5f5f5 !important;
+  color: #6b7280 !important;
+}
+
+.schedule-flight-actions {
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.table-booking-btn {
+  min-height: 40px;
+}
+
+.booking-unavailable {
+  color: var(--color-muted);
+  font-size: 13px;
+  max-width: 128px;
+  text-align: right;
+}
+
+.schedule-empty-state {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 42px 20px;
+  text-align: center;
+}
+
+.schedule-empty-state h3 {
+  color: var(--color-text-strong);
+  font-size: 22px;
+}
+
+.schedule-empty-state p {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.schedule-empty-state button {
+  background: var(--color-primary);
+  border-radius: var(--radius);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 6px;
+  padding: 11px 14px;
+}
+
+.status-legend {
+  background-color: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  margin-top: 26px;
+  padding: 20px;
+}
+
+.legend-title {
+  color: #555;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.legend-item {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+}
+
+@media (max-width: 960px) {
+  .schedule-flight-card,
+  .schedule-flight-card-compact {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-flight-card-compact .schedule-flight-main,
+  .schedule-flight-main {
+    grid-template-columns: 76px minmax(0, 1fr) 76px;
+  }
+
+  .schedule-flight-meta,
+  .schedule-flight-actions {
+    justify-content: flex-start;
+  }
+
+  .booking-unavailable {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .schedule-header,
+  .schedule-day-pager,
+  .schedule-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .schedule-flight-main,
+  .schedule-flight-card-compact .schedule-flight-main {
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-flight-time.arrival,
+  .schedule-route-point:last-child {
+    text-align: left;
+  }
+
+  .schedule-flight-route {
+    align-items: flex-start;
+    grid-template-columns: 1fr auto;
+  }
+
+  .schedule-route-point:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .schedule-route-separator {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

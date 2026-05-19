@@ -1,0 +1,115 @@
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.seat-map-row {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  min-width: max-content;
+}
+
+.seat-map-row-number {
+  color: #6b7280;
+  flex: 0 0 24px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.seat-map-cell {
+  align-items: center;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: #1f2937;
+  display: inline-flex;
+  flex: 0 0 54px;
+  flex-direction: column;
+  gap: 2px;
+  height: 50px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
+  width: 54px;
+}
+
+.seat-map-cell span {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.seat-map-cell small {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.seat-map-cell-seat:hover,
+.seat-map-cell.matches-active-tool {
+  border-color: #606ace;
+  box-shadow: 0 0 0 3px rgba(96, 106, 206, 0.12);
+}
+
+.seat-map-cell-seat:hover {
+  transform: translateY(-1px);
+}
+
+.seat-map-cell-economy {
+  background: #dbeafe;
+}
+
+.seat-map-cell-business {
+  background: #606ace;
+  color: #fff;
+}
+
+.seat-map-cell-first {
+  background: #26354f;
+  color: #fff;
+}
+
+.seat-map-cell-empty {
+  background: #e5e7eb;
+  color: #6b7280;
+  opacity: 0.62;
+}
+
+.seat-map-cell-toilet {
+  background: #d1d5db;
+  color: #374151;
+}
+
+.seat-map-cell.booked {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.82;
+}
+
+.seat-map-cell.selected {
+  border-color: #1f9d62;
+  box-shadow: 0 0 0 3px rgba(31, 157, 98, 0.18);
+}
+
+.seat-map-cell:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .seat-map-row {
+    justify-content: flex-start;
+  }
+
+  .seat-map-cell {
+    flex-basis: 48px;
+    height: 46px;
+    width: 48px;
+  }
+}

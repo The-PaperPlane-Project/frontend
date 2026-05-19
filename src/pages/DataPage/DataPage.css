@@ -1,0 +1,136 @@
+.data-page {
+  background: var(--color-surface);
+  min-height: calc(100vh - 220px);
+  padding: 42px 0;
+}
+
+.data-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.data-page-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.data-page-kicker {
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.data-page-head h1 {
+  color: #333;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.data-page-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.data-page-counters span {
+  background: #eef0ff;
+  border-radius: 8px;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 9px 12px;
+}
+
+.data-page-alert {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: var(--radius);
+  color: #9a3412;
+  font-size: 14px;
+  padding: 14px 16px;
+}
+
+.data-page-section {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+}
+
+.data-page-section-head h2 {
+  color: var(--color-text-strong);
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.data-table-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+.data-table {
+  border-collapse: collapse;
+  min-width: 720px;
+  width: 100%;
+}
+
+.data-table th,
+.data-table td {
+  border-bottom: 1px solid #f3f4f6;
+  color: var(--color-text-strong);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  text-align: left;
+}
+
+.data-table th {
+  background: #f9fafb;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-password-cell {
+  color: var(--color-muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.data-empty {
+  background: #f9fafb;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .data-page-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .data-page-counters {
+    justify-content: flex-start;
+  }
+
+  .data-page-section {
+    padding: 18px;
+  }
+}

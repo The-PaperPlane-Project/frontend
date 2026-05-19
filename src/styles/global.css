@@ -1,0 +1,217 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #eeeeee;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f8fc;
+  --color-border: #e2e4f0;
+  --color-border-strong: #d7dae7;
+  --color-text: #333333;
+  --color-text-strong: #111827;
+  --color-muted: #6b7280;
+  --color-primary: #606ace;
+  --color-primary-hover: #4a55b8;
+  --color-danger: #dc2626;
+  --color-success: #065f46;
+  --radius: 8px;
+  --shadow-soft: 0 8px 24px rgba(17, 24, 39, 0.07);
+  --transition: 0.2s ease;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.ui-btn {
+  align-items: center;
+  border-radius: var(--radius);
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), opacity var(--transition);
+  white-space: nowrap;
+}
+
+.ui-btn-sm {
+  font-size: 13px;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.ui-btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.ui-btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.ui-btn-secondary {
+  background: #f3f4f8;
+  border: 1px solid var(--color-border-strong);
+  color: #374151;
+}
+
+.ui-btn-secondary:hover {
+  background: #e8eaf3;
+}
+
+.ui-btn-danger {
+  background: #fee2e2;
+  color: var(--color-danger);
+}
+
+.ui-btn-danger:hover {
+  background: #fecaca;
+}
+
+.ui-btn-ghost {
+  color: var(--color-primary);
+}
+
+.ui-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ui-notice,
+.error-message,
+.success-message {
+  align-items: center;
+  border-radius: var(--radius);
+  display: flex;
+  font-size: 14px;
+  gap: 14px;
+  justify-content: space-between;
+  line-height: 1.45;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+}
+
+.ui-notice button {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ui-notice-success,
+.success-message {
+  background-color: #d1fae5;
+  border: 1px solid #34d399;
+  color: var(--color-success);
+}
+
+.ui-notice-error,
+.error-message {
+  background-color: #fee2e2;
+  border: 1px solid #f87171;
+  color: var(--color-danger);
+}
+
+.ui-notice-info {
+  background-color: #eef0ff;
+  border: 1px solid #cfd3ff;
+  color: #3f4aaa;
+}
+
+.ui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ui-field span,
+.ui-field label {
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ui-input,
+.ui-select {
+  background: #fff;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  color: var(--color-text-strong);
+  font-size: 15px;
+  height: 44px;
+  outline: none;
+  padding: 0 12px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+
+.ui-input:focus,
+.ui-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(96, 106, 206, 0.1);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--color-danger) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus {
+  border-color: var(--color-danger) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+}
+
+.section-title {
+  color: var(--color-text);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.not-found-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.not-found-page h1 {
+  color: #606ace;
+  font-size: 64px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.not-found-page p {
+  color: #555;
+  font-size: 18px;
+}
