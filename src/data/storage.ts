@@ -75,12 +75,6 @@ export const localStorageDataSource: DataSource = {
   },
 };
 
-/**
- * Refreshes frontend cache from backend.
- *
- * SQL DB is the source of truth. localStorage is used only as UI cache, so
- * writes must be done through endpoint-specific API calls before this refresh.
- */
 export const refreshAirportDatabase = async (): Promise<void> => {
   if (!canUseBrowserStorage()) return;
 
@@ -122,8 +116,6 @@ const createApiDatabaseDataSource = (): DataSource => {
     read: readFromLocalStorage,
 
     write<T>(key: DataKey, value: T) {
-      // Cache-only write. Server mutations are performed via typed API methods
-      // such as passengerApi.create, ticketApi.book, adminApi.createFlight, etc.
       writeToLocalStorage(key, value);
     },
 

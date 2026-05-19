@@ -160,7 +160,5 @@ export const useUsers = () => {
 };
 
 export const useAdminAuth = () => {
-  // Админская авторизация больше не хранится в localStorage.
-  // При каждом открытии /admin нужно вводить логин и пароль заново.
   return useState<boolean>(false);
 };

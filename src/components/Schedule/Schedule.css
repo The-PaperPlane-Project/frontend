@@ -196,7 +196,6 @@
 .schedule-flight-card-compact {
   align-items: center;
   gap: 12px;
-  /* grid-template-columns: minmax(0, 1fr) minmax(178px, 240px) minmax(106px, auto); */
   padding: 13px 14px;
   min-height: 125px;
 }

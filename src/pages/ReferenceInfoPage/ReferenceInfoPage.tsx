@@ -60,7 +60,6 @@ const ReferenceInfoPage: React.FC = () => {
           ))}
         </section>
 
-        {/* Новый блок – Сведения о разработчиках */}
         <section style={{ marginTop: '24px' }}>
           <article className="reference-card">
             <h2>Сведения о разработчиках</h2>

@@ -26,8 +26,30 @@ const readLocalJson = <T,>(key: string, fallback: T): T => {
 
 const defaultVisiblePasswords: Record<string, string> = {
   'admin@paperplane.ru': 'admin',
-  'itakashh11@gmail.com': 'admin',
+  'user1@paperplane.ru': 'qwerty112',
+  'user2@paperplane.ru': 'qwerty112',
 };
+
+const defaultAccessRows: AccountWithPassword[] = [
+  {
+    id: 1,
+    email: 'admin@paperplane.ru',
+    password: 'admin',
+    role: 'admin',
+  },
+  {
+    id: 2,
+    email: 'user1@paperplane.ru',
+    password: 'qwerty112',
+    role: 'user',
+  },
+  {
+    id: 3,
+    email: 'user2@paperplane.ru',
+    password: 'qwerty112',
+    role: 'user',
+  },
+];
 
 const DataPage: React.FC = () => {
   const [payload, setPayload] = useState<DataPagePayload>(() => ({
@@ -96,6 +118,33 @@ const DataPage: React.FC = () => {
             Серверные данные не загрузились, показан локальный кэш. {error}
           </div>
         )}
+
+        <section className="data-page-section">
+          <div className="data-page-section-head">
+            <h2>Доступы по умолчанию</h2>
+          </div>
+
+          <div className="data-table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Логин</th>
+                  <th>Пароль</th>
+                  <th>Роль</th>
+                </tr>
+              </thead>
+              <tbody>
+                {defaultAccessRows.map((account) => (
+                  <tr key={account.email}>
+                    <td>{account.email}</td>
+                    <td className="data-password-cell">{getPasswordDisplay(account)}</td>
+                    <td>{account.role}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         <section className="data-page-section">
           <div className="data-page-section-head">
