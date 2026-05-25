@@ -1,140 +1,102 @@
+:root {
+  --ref-bg: #f3f4f6;
+  --ref-surface: #fff;
+  --ref-border: #e5e7eb;
+  --ref-primary: #606ace;
+  --ref-text: #111827;
+  --ref-muted: #4b5563;
+  --ref-subtle: #6b7280;
+}
+
 .reference-page {
-  padding: 48px 0 64px;
-}
-
-.reference-hero {
-  margin-bottom: 32px;
-}
-
-.reference-hero h1 {
-  color: #333;
-  font-size: 42px;
-  font-weight: 600;
-  line-height: 1.1;
-  margin-bottom: 14px;
-}
-
-.reference-hero p {
-  color: #555;
-  font-size: 17px;
-  line-height: 1.6;
-  max-width: 760px;
-}
-
-.reference-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.reference-card {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 24px;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.reference-card:hover {
-  border-color: #606ace;
-  box-shadow: 0 2px 10px rgba(96, 106, 206, 0.08);
-}
-
-.reference-card h2 {
-  color: #333;
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.reference-card ul {
+  min-height: calc(100vh - 160px);
+  padding: 40px 20px;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  list-style: none;
+  justify-content: center;
+  background: var(--ref-bg);
 }
 
-.reference-card li {
-  color: #555;
+.reference-container { width: 100%; max-width: 900px; }
+
+.reference-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ref-text);
+  margin-bottom: 30px;
+}
+
+/* Вкладки */
+.reference-tabs {
+  display: flex;
+  background: var(--ref-bg);
+  border-radius: 12px;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.reference-tab {
+  flex: 1;
+  padding: 14px 24px;
+  background: transparent;
+  border: none;
   font-size: 15px;
-  line-height: 1.5;
-  padding-left: 18px;
-  position: relative;
-}
-
-.reference-card li::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  background: #606ace;
-  border-radius: 50%;
-}
-
-.support-panel {
-  align-items: center;
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  display: flex;
-  gap: 24px;
-  justify-content: space-between;
-  margin-top: 24px;
-  padding: 24px;
-}
-
-.support-panel h2 {
-  color: #333;
-  font-size: 22px;
-  margin-bottom: 8px;
-}
-
-.support-panel p {
-  color: #555;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.support-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: flex-end;
-}
-
-.support-actions a {
-  border: 1px solid #606ace;
-  border-radius: 8px;
-  color: #606ace;
-  font-size: 14px;
   font-weight: 600;
-  padding: 10px 14px;
-  transition: background-color 0.2s, color 0.2s;
-  white-space: nowrap;
+  color: var(--ref-subtle);
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-.support-actions a:hover {
-  background: #606ace;
-  color: #fff;
+.reference-tab:hover { color: var(--ref-text); background: rgba(255, 255, 255, 0.6); }
+.reference-tab.active { background: var(--ref-primary); color: #fff; box-shadow: 0 2px 6px rgba(96, 106, 206, 0.3); }
+
+/* Контент */
+.reference-content {
+  background: var(--ref-surface);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* Титульный лист */
+.title-sheet { text-align: center; padding: 20px; }
+.sheet-header { margin-bottom: 40px; padding-bottom: 30px; border-bottom: 2px solid var(--ref-border); }
+
+.university-name {
+  font-size: 20px; font-weight: 700; color: var(--ref-text); margin-bottom: 20px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.project-type { font-size: 16px; font-weight: 600; color: var(--ref-muted); margin-bottom: 12px; }
+.project-theme { font-size: 18px; font-weight: 700; color: var(--ref-primary); margin: 0; }
+
+.developers-block { margin-bottom: 40px; }
+.developers-title { font-size: 16px; font-weight: 700; color: #374151; margin-bottom: 16px; }
+.year { font-size: 15px; color: var(--ref-subtle); font-weight: 500; }
+
+/* Секция "О системе" */
+.about-section { display: flex; flex-direction: column; gap: 24px; }
+.info-card { background: #f9fafb; border: 1px solid var(--ref-border); border-radius: 12px; padding: 28px; }
+.info-card h2 { font-size: 24px; font-weight: 700; color: var(--ref-text); margin-bottom: 16px; }
+.info-card h3 { font-size: 18px; font-weight: 600; color: #374151; margin: 24px 0 12px; }
+.info-text { font-size: 15px; color: var(--ref-muted); line-height: 1.6; margin-bottom: 16px; }
+
+/* Списки и бейджи */
+.developers-list, .feature-list {
+  list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;
+}
+.developers-list li { font-size: 15px; color: var(--ref-muted); font-weight: 500; }
+.feature-list li { font-size: 15px; color: #374151; padding-left: 24px; position: relative; }
+.feature-list li::before { content: "✓"; position: absolute; left: 0; color: var(--ref-primary); font-weight: 700; }
+
+.tech-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.tech-badge { background: #eef0ff; color: var(--ref-primary); padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+
+/* Адаптив */
 @media (max-width: 768px) {
-  .reference-hero h1 {
-    font-size: 32px;
-  }
-
-  .reference-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .support-panel {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .support-actions {
-    justify-content: flex-start;
-  }
+  .reference-content { padding: 24px; border-radius: 12px; }
+  .reference-title { font-size: 24px; }
+  .reference-tab { padding: 12px 16px; font-size: 14px; }
+  .university-name { font-size: 16px; }
+  .project-theme { font-size: 15px; }
+  .info-card { padding: 20px; }
 }
