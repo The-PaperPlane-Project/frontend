@@ -4,10 +4,10 @@ import BookingModal from '../BookingModal/BookingModal';
 import Button from '../UI/Button';
 import Notice from '../UI/Notice';
 import type { Flight, FlightType } from '../../data/flights';
-import { defaultFlights } from '../../data/flights';
 import { isUserLoggedIn } from '../../data/session';
 import { useFlights } from '../../hooks/useAirportData';
 import type { Ticket } from '../../types/account';
+import { createDateTime, toIsoDate } from '../../utils/date';
 import ScheduleDayPager from './ScheduleDayPager';
 import ScheduleFilters from './ScheduleFilters';
 import ScheduleFlightCard from './ScheduleFlightCard';
@@ -18,7 +18,9 @@ interface ScheduleProps {
   title?: string;
 }
 
-const DEFAULT_SCHEDULE_DATE = defaultFlights[0]?.departureDate ?? '2026-05-11';
+const getTodayIsoDate = () => toIsoDate(new Date());
+
+const getStartOfTodayTimestamp = () => createDateTime(getTodayIsoDate(), '00:00');
 
 const getFlightDateByType = (flight: Flight, type: FlightType): string => {
   return type === 'departure' ? flight.departureDate : flight.arrivalDate;
@@ -41,7 +43,7 @@ const Schedule: React.FC<ScheduleProps> = ({
   const navigate = useNavigate();
   const location = useLocation();
   const [flightType, setFlightType] = useState<FlightType>('departure');
-  const [selectedDate, setSelectedDate] = useState(DEFAULT_SCHEDULE_DATE);
+  const [selectedDate, setSelectedDate] = useState(getTodayIsoDate);
   const [routeCity, setRouteCity] = useState('');
   const [bookingFlight, setBookingFlight] = useState<Flight | null>(null);
   const [bookingMessage, setBookingMessage] = useState('');
@@ -73,8 +75,10 @@ const Schedule: React.FC<ScheduleProps> = ({
 
   const filteredFlights = useMemo(() => {
     if (compact) {
+      const startOfTodayTimestamp = getStartOfTodayTimestamp();
+
       return [...scheduleFlights]
-        .filter((flight) => flight.isDeparture)
+        .filter((flight) => flight.isDeparture && flight.timestamp >= startOfTodayTimestamp)
         .sort((a, b) => a.timestamp - b.timestamp)
         .slice(0, 4);
     }
@@ -103,7 +107,7 @@ const Schedule: React.FC<ScheduleProps> = ({
 
   const handleReset = () => {
     setFlightType('departure');
-    setSelectedDate(DEFAULT_SCHEDULE_DATE);
+    setSelectedDate(getTodayIsoDate());
     setRouteCity('');
   };
 
