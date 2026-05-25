@@ -18,6 +18,14 @@ export const createDateTime = (isoDate: string, time: string): number => {
   return new Date(year, month - 1, day, hours, minutes).getTime();
 };
 
+export const isIsoDateBeforeToday = (isoDate: string): boolean => {
+  const date = parseIsoDate(isoDate);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  return date.getTime() < today.getTime();
+};
+
 export const addDays = (isoDate: string, days: number): string => {
   const date = parseIsoDate(isoDate);
   date.setDate(date.getDate() + days);

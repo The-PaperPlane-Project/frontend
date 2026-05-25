@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Flight } from '../../data/flights';
 import { formatPrice, getStatusClass, getStatusText } from '../../data/flights';
-import { formatDateShort } from '../../utils/date';
+import { formatDateShort, isIsoDateBeforeToday } from '../../utils/date';
 import Button from '../UI/Button';
 
 interface ScheduleFlightCardProps {
@@ -16,7 +16,8 @@ const ScheduleFlightCard: React.FC<ScheduleFlightCardProps> = ({
   onBook,
 }) => {
   const statusClass = getStatusClass(flight.status);
-  const canBook = flight.isDeparture && flight.status === null;
+  const isPastDepartureDate = isIsoDateBeforeToday(flight.departureDate);
+  const canBook = flight.isDeparture && flight.status === null && !isPastDepartureDate;
 
   return (
     <article className={`schedule-flight-card ${compact ? 'schedule-flight-card-compact' : ''}`}>
@@ -72,7 +73,7 @@ const ScheduleFlightCard: React.FC<ScheduleFlightCardProps> = ({
           </Button>
         ) : (
           <span className="booking-unavailable">
-            {flight.isDeparture ? 'Недоступно' : 'Только информация'}
+            {flight.isDeparture ? 'недоступно' : 'Только информация'}
           </span>
         )}
       </div>

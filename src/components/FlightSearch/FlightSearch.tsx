@@ -12,7 +12,7 @@ import {
 import { isUserLoggedIn } from '../../data/session';
 import { useFlights } from '../../hooks/useAirportData';
 import type { Ticket } from '../../types/account';
-import { formatDateShort } from '../../utils/date';
+import { formatDateShort, isIsoDateBeforeToday } from '../../utils/date';
 import './FlightSearch.css';
 
 const FlightSearch: React.FC = () => {
@@ -140,7 +140,7 @@ const FlightSearch: React.FC = () => {
                   <span className={`status-badge ${getStatusClass(flight.status)}`}>
                     {getStatusText(flight.status)}
                   </span>
-                  {flight.isDeparture && flight.status === null ? (
+                  {flight.isDeparture && flight.status === null && !isIsoDateBeforeToday(flight.departureDate) ? (
                     <Button
                       size="sm"
                       className="booking-btn"
@@ -150,7 +150,7 @@ const FlightSearch: React.FC = () => {
                     </Button>
                   ) : (
                     <span className="search-booking-unavailable">
-                      {flight.isDeparture ? 'Недоступно' : 'Только информация'}
+                      {flight.isDeparture ? 'недоступно' : 'Только информация'}
                     </span>
                   )}
                 </article>
