@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { formatPrice } from '../../data/flights';
 import { useFlights, useTickets } from '../../hooks/useAirportData';
 import { ticketApi, translateApiError } from '../../data/api';
+import { getCurrentUserEmail, getUserToken } from '../../data/session';
 import { refreshAirportDatabase } from '../../data/storage';
 import { formatDateShort } from '../../utils/date';
 
@@ -9,9 +10,11 @@ const TicketsTab: React.FC = () => {
   const [tickets] = useTickets();
   const [flights] = useFlights();
   const [deleteCandidate, setDeleteCandidate] = useState<string | null>(null);
+  const [emailCandidate, setEmailCandidate] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isCancelling, setIsCancelling] = useState(false);
+  const [isSendingEmail, setIsSendingEmail] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -63,6 +66,24 @@ const TicketsTab: React.FC = () => {
     setDeleteCandidate(id);
   };
 
+  const handleEmailRequest = (id: string) => {
+    const ticket = tickets.find((item) => item.id === id);
+
+    setErrorMessage('');
+    setSuccessMessage('');
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+
+    if (!ticket) {
+      showError('Билет не найден.');
+      return;
+    }
+
+    setEmailCandidate(id);
+  };
+
   const confirmCancel = async () => {
     if (!deleteCandidate || isCancelling) return;
 
@@ -82,6 +103,31 @@ const TicketsTab: React.FC = () => {
 
   const closeModal = () => {
     setDeleteCandidate(null);
+    setEmailCandidate(null);
+  };
+
+  const confirmEmailSend = async () => {
+    if (!emailCandidate || isSendingEmail) return;
+
+    const token = getUserToken();
+    const email = getCurrentUserEmail();
+    if (!token) {
+      showError('Авторизуйтесь, чтобы отправить билет на почту.');
+      setEmailCandidate(null);
+      return;
+    }
+
+    setIsSendingEmail(true);
+    setErrorMessage('');
+    try {
+      await ticketApi.sendEmail(emailCandidate, token);
+      showSuccess(email ? `Билет отправлен на ${email}` : 'Билет отправлен на почту');
+    } catch (error) {
+      showError(translateApiError(error));
+    } finally {
+      setIsSendingEmail(false);
+      setEmailCandidate(null);
+    }
   };
 
   return (
@@ -99,7 +145,7 @@ const TicketsTab: React.FC = () => {
             <span>Место</span>
             <span>Цена</span>
             <span>Пассажир</span>
-            <span></span>
+            <span>Действия</span>
           </div>
           {tickets.map((ticket) => (
             <div key={ticket.id} className="ticket-row">
@@ -117,13 +163,22 @@ const TicketsTab: React.FC = () => {
               <span>{ticket.seatNumber ?? '—'}</span>
               <span>{ticket.price ? formatPrice(ticket.price) : '—'}</span>
               <span>{ticket.passengerName}</span>
-              <button
-                type="button"
-                className="lk-btn danger"
-                onClick={() => handleCancelRequest(ticket.id)}
-              >
-                Отменить
-              </button>
+              <div className="ticket-actions">
+                <button
+                  type="button"
+                  className="lk-btn secondary"
+                  onClick={() => handleEmailRequest(ticket.id)}
+                >
+                  Отправить на почту
+                </button>
+                <button
+                  type="button"
+                  className="lk-btn danger"
+                  onClick={() => handleCancelRequest(ticket.id)}
+                >
+                  Отменить
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -142,6 +197,23 @@ const TicketsTab: React.FC = () => {
               </button>
               <button type="button" className="lk-btn secondary" onClick={closeModal}>
                 Назад
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {emailCandidate && (
+        <div className="modal-overlay" onClick={closeModal}>
+          <div className="modal-content" onClick={(event) => event.stopPropagation()}>
+            <h2 className="modal-title">Отправка билета</h2>
+            <p>Вы точно хотите отправить билет на почту?</p>
+            <div className="modal-actions">
+              <button type="button" className="lk-btn primary" onClick={confirmEmailSend} disabled={isSendingEmail}>
+                {isSendingEmail ? 'Отправляем...' : 'Да'}
+              </button>
+              <button type="button" className="lk-btn secondary" onClick={closeModal}>
+                Нет
               </button>
             </div>
           </div>

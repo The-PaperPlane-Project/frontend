@@ -354,6 +354,13 @@ export const ticketApi = {
       method: 'DELETE',
     });
   },
+
+  sendEmail(id: string, token: string) {
+    return apiRequest<{ status: string }>(`/tickets/${id}/email`, {
+      method: 'POST',
+      headers: authHeader(token),
+    });
+  },
 };
 
 export const adminApi = {
@@ -476,6 +483,9 @@ export const adminApi = {
 
 export const translateApiError = (error: unknown): string => {
   if (!(error instanceof ApiError)) {
+    if (error instanceof Error && error.message === 'Failed to fetch') {
+      return `Не удалось подключиться к серверу API (${API_BASE_URL}). Проверьте, что backend запущен.`;
+    }
     return error instanceof Error ? error.message : 'Не удалось выполнить запрос к серверу.';
   }
 
@@ -497,6 +507,9 @@ export const translateApiError = (error: unknown): string => {
     'Cannot edit airplane cabin after tickets were booked': 'Нельзя менять схему салона после бронирования билетов.',
     'Ticket already used': 'Нельзя отменить билет: он уже использован.',
     'Ticket cancellation unavailable for current flight status': 'Нельзя отменить билет: регистрация на рейс уже началась или рейс недоступен для отмены.',
+    'Ticket does not belong to current user': 'Этот билет недоступен для текущего пользователя.',
+    'User email is not specified': 'В профиле не указан email для отправки билета.',
+    'Could not validate credentials': 'Сессия истекла. Войдите в аккаунт заново.',
     'Admin not found': 'Администратор не найден.',
     'Cannot delete current admin': 'Нельзя удалить текущий аккаунт администратора.',
     'Cannot delete the last admin': 'Нельзя удалить последнего администратора.',
