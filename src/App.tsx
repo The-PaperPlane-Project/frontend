@@ -8,7 +8,8 @@ import DataPage from './pages/DataPage/DataPage';
 import HomePage from './pages/HomePage/HomePage';
 import LKPage from './pages/LKPage';
 import LoginPage from './pages/LoginPage/LoginPage';
-import ReferenceInfoPage from './pages/ReferenceInfoPage/ReferenceInfoPage';
+import SystemInfoPage from './pages/SystemInfoPage/SystemInfoPage';
+import DevelopersPage from './pages/DevelopersPage/DevelopersPage';
 import RegistrationPage from './pages/RegistrationPage/RegistrationPage';
 import SchedulePage from './pages/SchedulePage/SchedulePage';
 
@@ -73,7 +74,8 @@ const App: React.FC = () => {
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/schedule" element={<SchedulePage />} />
-        <Route path="/info" element={<ReferenceInfoPage />} />
+        <Route path="/system" element={<SystemInfoPage />} />
+        <Route path="/developers" element={<DevelopersPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/data" element={<DataPage />} />
       </Route>

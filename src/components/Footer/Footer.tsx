@@ -20,7 +20,10 @@ const Footer: React.FC = () => {
               <Link to="/lk">Личный кабинет</Link>
             </li>
             <li>
-              <Link to="/info">Справочная информация</Link>
+              <Link to="/system">Сведения о системе</Link>
+            </li>
+            <li>
+              <Link to="/developers">Сведения о разработчиках</Link>
             </li>
           </ul>
         </div>
