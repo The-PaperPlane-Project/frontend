@@ -22,6 +22,9 @@ import { refreshAirportDatabase } from '../../data/storage';
 import { getCurrentUserId, isUserLoggedIn } from '../../data/session';
 import './BookingModal.css';
 
+const MAX_ACTIVE_TICKETS = 15;
+const ACTIVE_TICKET_LIMIT_MESSAGE = 'Вы достигли лимита активных бронирований (15). Отмените один из билетов, чтобы продолжить';
+
 interface BookingModalProps {
   flight: Flight | null;
   onClose: () => void;
@@ -119,6 +122,11 @@ const BookingModal: React.FC<BookingModalProps> = ({ flight, onClose, onBooked }
 
     if (!isUserLoggedIn()) {
       setBookingError('Войдите в личный кабинет, чтобы забронировать билет.');
+      return;
+    }
+
+    if (tickets.filter((ticket) => !ticket.isUsed).length >= MAX_ACTIVE_TICKETS) {
+      setBookingError(ACTIVE_TICKET_LIMIT_MESSAGE);
       return;
     }
 

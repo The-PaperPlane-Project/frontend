@@ -13,6 +13,8 @@ import ScheduleFilters from './ScheduleFilters';
 import ScheduleFlightCard from './ScheduleFlightCard';
 import './Schedule.css';
 
+const BOOKING_AUTH_MESSAGE = 'Для бронирования необходимо войти в личный кабинет или зарегистрироваться';
+
 interface ScheduleProps {
   compact?: boolean;
   title?: string;
@@ -121,7 +123,10 @@ const Schedule: React.FC<ScheduleProps> = ({
   const handleBookRequest = (flight: Flight) => {
     if (!isUserLoggedIn()) {
       navigate('/login', {
-        state: { from: `${location.pathname}${location.search}` },
+        state: {
+          from: `${location.pathname}${location.search}`,
+          message: BOOKING_AUTH_MESSAGE,
+        },
       });
       return;
     }

@@ -1,10 +1,21 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { authApi, translateApiError } from '../../data/api';
 import './RegistrationPage.css';
 
+const getLocationStateMessage = (state: unknown) => {
+  if (typeof state !== 'object' || state === null || !('message' in state)) {
+    return '';
+  }
+
+  const message = (state as Record<string, unknown>).message;
+  return typeof message === 'string' ? message : '';
+};
+
 const RegistrationPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const authMessage = getLocationStateMessage(location.state);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -63,7 +74,7 @@ const RegistrationPage: React.FC = () => {
       setSuccessMessage('Регистрация прошла успешно! Сейчас вы будете перенаправлены на страницу входа.');
 
       redirectTimer.current = setTimeout(() => {
-        navigate('/login');
+        navigate('/login', { state: location.state });
       }, 2000);
     } catch (err) {
       setError(translateApiError(err));
@@ -88,6 +99,7 @@ const RegistrationPage: React.FC = () => {
       <div className="registration-container">
         <h1 className="registration-title">Регистрация</h1>
 
+        {authMessage && <div className="ui-notice ui-notice-info">{authMessage}</div>}
         {error && <div className="error-message">{error}</div>}
         {successMessage && <div className="success-message">{successMessage}</div>}
 
@@ -139,7 +151,7 @@ const RegistrationPage: React.FC = () => {
             <button
               type="button"
               className="link-button"
-              onClick={() => navigate('/login')}
+              onClick={() => navigate('/login', { state: location.state })}
               disabled={isLoading || !!successMessage}
             >
               Войти

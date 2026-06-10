@@ -15,6 +15,8 @@ import type { Ticket } from '../../types/account';
 import { formatDateShort, isIsoDateBeforeToday } from '../../utils/date';
 import './FlightSearch.css';
 
+const BOOKING_AUTH_MESSAGE = 'Для бронирования необходимо войти в личный кабинет или зарегистрироваться';
+
 const FlightSearch: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -81,7 +83,10 @@ const FlightSearch: React.FC = () => {
   const handleBookRequest = (flight: Flight) => {
     if (!isUserLoggedIn()) {
       navigate('/login', {
-        state: { from: `${location.pathname}${location.search}` },
+        state: {
+          from: `${location.pathname}${location.search}`,
+          message: BOOKING_AUTH_MESSAGE,
+        },
       });
       return;
     }

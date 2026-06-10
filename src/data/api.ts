@@ -498,6 +498,8 @@ export const translateApiError = (error: unknown): string => {
     'Passenger already has a ticket for this flight': 'На этого пассажира уже оформлен билет на выбранный рейс.',
     'Passenger with the same personal data already exists': 'Пассажир с такими документами уже добавлен.',
     'Passenger has booked tickets': 'Нельзя удалить пассажира, на которого оформлен билет.',
+    'Passenger limit reached': 'Вы достигли лимита пассажиров',
+    'Active ticket limit reached': 'Вы достигли лимита активных бронирований (15). Отмените один из билетов, чтобы продолжить',
     'Airplane is used in flights': 'Нельзя удалить самолёт, который используется в рейсах.',
     'City is used in flights': 'Нельзя удалить город, который используется в рейсах.',
     'Base airport city cannot be deleted': 'Самару нельзя удалить: это базовый аэропорт.',

@@ -14,6 +14,8 @@ type NameField = 'surname' | 'name' | 'patronymic';
 
 const keepLettersOnly = (value: string) => value.replace(/[^\p{L}]/gu, '');
 const hasLettersOnly = (value: string) => /^\p{L}+$/u.test(value.trim());
+const MAX_PASSENGERS = 5;
+const PASSENGER_LIMIT_MESSAGE = 'Вы достигли лимита пассажиров';
 
 const PassengersTab: React.FC = () => {
   const [passengers] = usePassengers();
@@ -92,6 +94,11 @@ const PassengersTab: React.FC = () => {
 
   const handleSave = async () => {
     clearSuccess();
+    if (!editingId && passengers.length >= MAX_PASSENGERS) {
+      setError(PASSENGER_LIMIT_MESSAGE);
+      return;
+    }
+
     if (!validate() || isSaving) return;
 
     setIsSaving(true);
@@ -117,6 +124,17 @@ const PassengersTab: React.FC = () => {
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleAddPassenger = () => {
+    clearSuccess();
+    if (passengers.length >= MAX_PASSENGERS) {
+      setError(PASSENGER_LIMIT_MESSAGE);
+      return;
+    }
+
+    setError('');
+    setIsAdding(true);
   };
 
   const resetForm = () => {
@@ -217,7 +235,7 @@ const PassengersTab: React.FC = () => {
       {successMessage && <div className="success-message">{successMessage}</div>}
 
       {!isAdding && !editingId ? (
-        <button className="lk-btn primary" onClick={() => setIsAdding(true)}>
+        <button className="lk-btn primary" onClick={handleAddPassenger}>
           Добавить пассажира
         </button>
       ) : (

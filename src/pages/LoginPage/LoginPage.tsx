@@ -5,9 +5,19 @@ import { saveUserSession } from '../../data/session';
 import { refreshAirportDatabase } from '../../data/storage';
 import './LoginPage.css';
 
+const getLocationStateValue = (state: unknown, key: 'from' | 'message') => {
+  if (typeof state !== 'object' || state === null || !(key in state)) {
+    return '';
+  }
+
+  const value = (state as Record<string, unknown>)[key];
+  return typeof value === 'string' ? value : '';
+};
+
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const authMessage = getLocationStateValue(location.state, 'message');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -60,13 +70,7 @@ const LoginPage: React.FC = () => {
       setSuccessMessage('Вход выполнен успешно! Перенаправление...');
 
       redirectTimer.current = setTimeout(() => {
-        const redirectTo =
-          typeof location.state === 'object' &&
-          location.state !== null &&
-          'from' in location.state &&
-          typeof location.state.from === 'string'
-            ? location.state.from
-            : '/lk';
+        const redirectTo = getLocationStateValue(location.state, 'from') || '/lk';
 
         navigate(redirectTo);
       }, 1500);
@@ -78,7 +82,7 @@ const LoginPage: React.FC = () => {
   };
 
   const handleRegister = () => {
-    navigate('/register');
+    navigate('/register', { state: location.state });
   };
 
   const handleFieldFocus = (field: 'email' | 'password') => {
@@ -97,6 +101,7 @@ const LoginPage: React.FC = () => {
       <div className="login-container">
         <h1 className="login-title">Вход в личный кабинет</h1>
 
+        {authMessage && <div className="ui-notice ui-notice-info">{authMessage}</div>}
         {error && <div className="error-message">{error}</div>}
         {successMessage && <div className="success-message">{successMessage}</div>}
 
